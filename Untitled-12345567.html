@@ -1,0 +1,2871 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahlaba Benkhiran | محلبة بن خيران - Oujda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-sand: #F2EAE0;
+      --white: #FFFFFF;
+      --text-dark: #231F1E;
+      --text-muted: #665E57;
+      --terracotta: #C85A32;
+      --terracotta-dark: #A54522;
+      --green: #3B6E5C;
+      --green-dark: #2C5446;
+      --red: #DC2626;
+      --border: #E4D9C8;
+      --shadow: 0 10px 28px rgba(35, 31, 30, 0.06);
+      --shadow-lg: 0 20px 50px rgba(35, 31, 30, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .arabic { font-family: 'Cairo', sans-serif; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(250, 246, 240, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      padding: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 { font-size: 1rem; font-weight: 800; letter-spacing: 0.02em; }
+    .brand span { display: block; font-size: 0.78rem; color: var(--terracotta); font-weight: 700; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+    }
+
+    .pulse-dot.closed {
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .btn-client-auth {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--white);
+      color: var(--text-dark);
+      border: 1.5px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-client-auth:hover {
+      border-color: var(--green);
+      background: var(--bg-sand);
+    }
+
+    .btn-client-auth.logged-in {
+      background: rgba(59, 110, 92, 0.12);
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    .btn-manager-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--text-dark);
+      color: var(--white);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-manager-toggle:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav-badge-count {
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-sand);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .hero h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 6px; }
+    .hero h2 .arabic { font-size: 1.25rem; color: var(--green); margin-left: 8px; }
+    .hero p { color: var(--text-muted); max-width: 580px; }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: var(--terracotta-dark); }
+
+    /* Closed Shop Banner */
+    .closed-banner {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      padding-top: 36px;
+      padding-bottom: 64px;
+      align-items: start;
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stock-note { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity 0.2s ease;
+    }
+
+    .product-card.is-out { opacity: 0.72; }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .status.available { background: rgba(34, 197, 94, 0.12); color: #15803D; }
+    .status.low { background: rgba(212, 136, 23, 0.14); color: #B45309; }
+    .status.out { background: rgba(220, 38, 38, 0.12); color: #B91C1C; }
+
+    .price { font-weight: 800; color: var(--terracotta); font-size: 1.05rem; white-space: nowrap; }
+    .product-card h4 { font-size: 1.08rem; margin-bottom: 6px; }
+    .product-card h4 .arabic { display: block; font-size: 0.94rem; color: var(--green); }
+    .product-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .size-selector { margin-bottom: 16px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .size-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 7px; }
+    .size-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .size-pill {
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .size-pill.active { background: var(--text-dark); border-color: var(--text-dark); color: #fff; }
+
+    .btn-select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--green);
+      background: transparent;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-select:hover:not(:disabled) {
+      background: rgba(59, 110, 92, 0.08);
+    }
+
+    .btn-select.added { background: var(--green); color: #fff; }
+    .btn-select.added:hover:not(:disabled) { background: var(--green-dark); }
+    .btn-select:disabled {
+      border-color: var(--border);
+      color: var(--text-muted);
+      background: var(--bg-cream);
+      cursor: not-allowed;
+    }
+
+    /* Location Section */
+    .map-section {
+      margin-top: 28px;
+    }
+
+    .map-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .map-header h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .map-address {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .map-address a {
+      color: var(--terracotta);
+      text-decoration: underline;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+
+    .map-address a:hover {
+      color: var(--terracotta-dark);
+    }
+
+    .btn-maps-external {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--green);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-maps-external:hover {
+      background: var(--green-dark);
+    }
+
+    /* Booking Panel */
+    .booking-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .booking-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-sub { font-size: 0.88rem; color: var(--text-muted); margin: 4px 0 18px; }
+
+    .client-session-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #15803D;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .client-register-prompt {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-sand);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .type-btn {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .type-btn.active { background: var(--white); color: var(--text-dark); }
+
+    .form-group { margin-bottom: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      background: var(--white);
+    }
+
+    .selected-items-box {
+      background: var(--bg-cream);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .selected-header { display: flex; justify-content: space-between; align-items: center; }
+    .total-badge { font-size: 0.92rem; color: var(--terracotta); font-weight: 800; }
+    .selected-tags { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .empty-msg { font-size: 0.8rem; color: var(--text-muted); }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .cart-item-info strong { color: var(--text-dark); }
+    .cart-item-info span { color: var(--terracotta); font-weight: 700; font-size: 0.75rem; }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:hover { background: var(--bg-sand); }
+    .qty-btn.del { color: var(--red); border-color: #FECACA; background: #FEF2F2; }
+
+    .qty-val {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover:not(:disabled) { background: var(--terracotta-dark); }
+    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .hidden { display: none !important; }
+    .confirmation-box { text-align: center; padding: 16px 8px; }
+
+    .check-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+    }
+
+    .btn-outline {
+      margin-top: 14px;
+      border: 1.5px solid var(--green);
+      background: var(--green);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Client Live Reservations Tracker Card */
+    .client-tracker-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .client-tracker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .client-tracker-head h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .client-res-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .client-res-item {
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      border-radius: 12px;
+      padding: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .client-res-item.is-ready {
+      background: #F0FDF4;
+      border-color: #22C55E;
+    }
+
+    .client-res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .client-status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .client-status-pill.pending {
+      background: rgba(200, 90, 50, 0.14);
+      color: var(--terracotta-dark);
+    }
+
+    .client-status-pill.ready {
+      background: #16A34A;
+      color: #fff;
+    }
+
+    .client-ready-alert {
+      margin-top: 8px;
+      background: #DCFCE7;
+      color: #15803D;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-sand);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal Registro / Conexión Cliente + PIN del Jefe */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 31, 30, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .pin-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      width: 100%;
+      max-width: 410px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pin-box h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .pin-box p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .auth-switch-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-sand);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--white);
+      color: var(--text-dark);
+    }
+
+    #boss-pin-input {
+      text-align: center;
+      font-size: 1.35rem;
+      letter-spacing: 0.35em;
+      font-weight: 800;
+    }
+
+    .pin-error {
+      color: var(--red);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 8px;
+      margin-bottom: 0 !important;
+    }
+
+    .pin-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Manager / Boss Panel Modal & Controls */
+    .manager-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 31, 30, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .manager-drawer {
+      width: 100%;
+      max-width: 740px;
+      height: 100%;
+      background: var(--bg-cream);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideIn 0.22s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .manager-header {
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .manager-header h3 { font-size: 1.12rem; font-weight: 800; }
+    .manager-header p { font-size: 0.8rem; color: #D6CEC4; }
+
+    .manager-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-lock-session {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: var(--white);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-close-drawer {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: var(--white);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .manager-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--bg-sand);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .manager-tab {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .manager-tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .tab-counter {
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .manager-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 24px 36px;
+    }
+
+    .mgr-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .mgr-card.is-done {
+      border-color: #86EFAC;
+      background: #F0FDF4;
+    }
+
+    .mgr-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mgr-card-title { font-weight: 800; font-size: 0.98rem; }
+
+    .res-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .res-badge.pending {
+      background: rgba(200, 90, 50, 0.14);
+      color: var(--terracotta-dark);
+    }
+
+    .res-badge.done {
+      background: #16A34A;
+      color: #fff;
+    }
+
+    .res-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .res-items-list {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .res-item-chip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .res-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-reservations {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--white);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    .status-switch-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .status-opt-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .status-opt-btn.active-open {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #15803D;
+    }
+
+    .status-opt-btn.active-closed {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #B91C1C;
+    }
+
+    .mgr-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .sizes-editor-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .size-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .size-row:last-child { margin-bottom: 0; }
+
+    .btn-mini {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini.success {
+      color: #fff;
+      border-color: #16A34A;
+      background: #16A34A;
+    }
+
+    .btn-mini.danger {
+      color: var(--red);
+      border-color: #FECACA;
+      background: #FEF2F2;
+    }
+
+    .btn-mini.add {
+      color: var(--green);
+      border-color: var(--green);
+      background: var(--white);
+      margin-top: 8px;
+    }
+
+    .manager-footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      transition: opacity 0.2s ease;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .booking-panel { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .products-grid, .mgr-grid-2 { grid-template-columns: 1fr; }
+      .manager-body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">🥛</div>
+        <div>
+          <h1>MAHLABA BENKHIRAN</h1>
+          <span class="arabic">محلبة بن خيران • وجدة</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <div class="live-status" id="nav-live-status">
+          <span class="pulse-dot" id="nav-status-dot"></span>
+          <span id="nav-status-text">Ouvert • <strong id="today-date">Aujourd'hui</strong></span>
+        </div>
+        <button type="button" class="btn-client-auth" id="open-client-auth-btn">
+          👤 S'inscrire / Connexion
+        </button>
+        <!-- El botón del gerente está oculto por defecto; solo aparece a Hicham (número 223344) -->
+        <button type="button" class="btn-manager-toggle hidden" id="open-manager-btn">
+          🔐 Espace Gérant <span class="arabic" style="font-size:0.78rem;opacity:0.9;">لوحة المدير</span>
+          <span class="nav-badge-count hidden" id="nav-res-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">PRODUCTION FRAÎCHE DU JOUR • OUJDA</span>
+        <h2>Disponible aujourd'hui <span class="arabic">شنو كاين اليوم</span></h2>
+        <p>Choisissez vos quantités en grammes ou en litres et réservez votre commande à Mahlaba Benkhiran.</p>
+      </div>
+      <a href="#reserver" class="btn-primary">Réserver</a>
+    </div>
+  </section>
+
+  <!-- Closed Notice Banner -->
+  <div class="container">
+    <div id="closed-shop-banner" class="closed-banner hidden">
+      <span>🔴 La mahlabah est actuellement <strong>fermée</strong>. Vous pouvez tout de même pré-réserver pour notre prochaine ouverture !</span>
+      <span id="closed-banner-hours">Horaires : 07h30 – 23h30</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container main-grid">
+    <section>
+      <div class="section-top">
+        <h3 id="products-heading">Nos 5 produits du jour</h3>
+        <span class="stock-note" id="db-sync-label">Stock frais mis à jour ce matin</span>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+
+      <!-- Location Section (Sin mapa, con link en la dirección) -->
+      <div class="map-section" id="localisation">
+        <div class="map-card">
+          <div class="map-header">
+            <div>
+              <span class="eyebrow">LOCALISATION • <span class="arabic">الموقع في وجدة</span></span>
+              <h3>Mahlaba Benkhiran — Oujda</h3>
+              <p class="map-address">
+                📍 Boulevard Abou Bakr El Kadiri (M348+Q83), Oujda, Oriental, Maroc — 
+                <a href="https://www.google.com/maps/search/?api=1&query=Boulevard+Abou+Bakr+El+Kadiri+Oujda+Maroc" target="_blank" rel="noopener noreferrer">Voir l'itinéraire</a>
+              </p>
+            </div>
+            <a
+              class="btn-maps-external"
+              href="https://www.google.com/maps/search/?api=1&query=Boulevard+Abou+Bakr+El+Kadiri+Oujda+Maroc"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              🗺️ Ouvrir dans Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation Sidebar -->
+    <aside class="booking-panel" id="reserver">
+      <div class="booking-card">
+        <span class="eyebrow">RÉSERVATION SIMPLE</span>
+        <h3>Réserver maintenant</h3>
+        <p class="booking-sub">Nous préparons vos grammes et litres avant votre arrivée.</p>
+
+        <div id="client-session-banner" class="client-session-banner hidden">
+          <span id="client-session-label">✓ Connecté : Client</span>
+          <button type="button" class="btn-mini" id="btn-logout-client">Déconnexion</button>
+        </div>
+
+        <div id="client-register-prompt" class="client-register-prompt">
+          <span>⚠️ Compte requis pour réserver</span>
+          <button type="button" class="btn-mini" id="btn-open-register-inline" style="color:var(--green);border-color:var(--green);background:var(--white);">S'inscrire / Connexion</button>
+        </div>
+
+        <form id="booking-form">
+          <div class="type-toggle">
+            <button type="button" class="type-btn active" data-type="Sur place">🪑 Sur place</button>
+            <button type="button" class="type-btn" data-type="À emporter">🛍️ À emporter</button>
+          </div>
+
+          <div class="form-group">
+            <label for="client-name">Nom complet</label>
+            <input type="text" id="client-name" placeholder="Ex. Youssef / bilal" required />
+          </div>
+
+          <div class="form-group">
+            <label for="client-phone">Téléphone / WhatsApp</label>
+            <input type="tel" id="client-phone" placeholder="Ex. 06 00 00 00 00" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="booking-time">Heure souhaitée</label>
+              <input type="time" id="booking-time" value="18:00" required />
+            </div>
+
+            <div class="form-group" id="guests-group">
+              <label for="booking-guests">Personnes</label>
+              <select id="booking-guests">
+                <option value="1 personne">1 personne</option>
+                <option value="2 personnes" selected>2 personnes</option>
+                <option value="3 personnes">3 personnes</option>
+                <option value="4 personnes">4 personnes</option>
+                <option value="5+ personnes">5+ personnes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="selected-items-box">
+            <div class="selected-header">
+              <label style="margin:0;">Votre sélection (obligatoire) :</label>
+              <strong class="total-badge" id="total-price">0 MAD</strong>
+            </div>
+            <div id="selected-list" class="selected-tags">
+              <span class="empty-msg">Aucun produit sélectionné</span>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-booking" class="btn-submit" disabled>Connectez-vous & choisissez un produit</button>
+        </form>
+
+        <div id="confirmation-box" class="confirmation-box hidden">
+          <div class="check-icon">✓</div>
+          <h4>Réservation confirmée !</h4>
+          <p id="confirmation-details"></p>
+          <button type="button" id="new-booking-btn" class="btn-outline">+ Faire une autre réservation</button>
+        </div>
+      </div>
+
+      <!-- Client Live Reservations Status Tracker -->
+      <div id="client-tracker-card" class="client-tracker-card hidden">
+        <div class="client-tracker-head">
+          <h4>🧾 Mes réservations (<span id="client-res-count">0</span>)</h4>
+          <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">Suivi en direct</span>
+        </div>
+        <div id="client-res-list" class="client-res-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p id="footer-schedule-text"><strong>Mahlaba Benkhiran • محلبة بن خيران</strong> — Ouvert tous les jours de 07h30 à 23h30</p>
+    </div>
+  </footer>
+
+  <!-- Modal Registro / Conexión Cliente -->
+  <div id="client-auth-modal" class="pin-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="client-auth-title">
+    <div class="pin-box">
+      <span class="eyebrow">ESPACE CLIENT • <span class="arabic">حساب الزبون</span></span>
+      <h3 id="client-auth-title">Compte Client</h3>
+      <p id="client-auth-desc">Inscrivez-vous pour enregistrer vos coordonnées et suivre vos réservations.</p>
+
+      <div class="auth-switch-tabs">
+        <button type="button" class="auth-tab-btn active" data-auth-mode="register">Inscription</button>
+        <button type="button" class="auth-tab-btn" data-auth-mode="login">Connexion</button>
+      </div>
+
+      <form id="client-auth-form">
+        <div class="form-group" id="auth-name-group">
+          <label for="auth-client-name">Nom complet</label>
+          <input type="text" id="auth-client-name" placeholder="Ex. mostapha" />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-client-phone">Téléphone / WhatsApp</label>
+          <input type="tel" id="auth-client-phone" placeholder="Ex. 2200" required />
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="auth-client-password">Mot de passe / PIN client</label>
+          <input type="password" id="auth-client-password" placeholder="Ex. 2244" required />
+        </div>
+
+        <p id="client-auth-error" class="pin-error hidden"></p>
+
+        <div class="pin-actions">
+          <button type="button" id="cancel-client-auth-btn" class="btn-mini">Annuler</button>
+          <button type="submit" id="submit-client-auth-btn" class="btn-primary" style="border:none;cursor:pointer;padding:9px 20px;font-size:0.86rem;">S'inscrire</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal PIN del Jefe -->
+  <div id="boss-pin-modal" class="pin-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="pin-box">
+      <span class="eyebrow">ACCÈS GÉRANT • <span class="arabic">رمز المدير</span></span>
+      <h3 id="pin-modal-title">Code du Jefe (Hicham)</h3>
+      <p>Entrez le code PIN pour ouvrir le panneau de gestion.</p>
+      <form id="boss-pin-form">
+        <input
+          type="password"
+          id="boss-pin-input"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="••••"
+          autocomplete="off"
+          required
+        />
+        <p id="boss-pin-error" class="pin-error hidden">Code incorrect. Réessayez.</p>
+        <div class="pin-actions">
+          <button type="button" id="cancel-pin-btn" class="btn-mini">Annuler</button>
+          <button type="submit" class="btn-primary" style="border:none;cursor:pointer;padding:9px 20px;font-size:0.86rem;">Valider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manager / Boss Drawer Panel -->
+  <div id="manager-overlay" class="manager-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="manager-title">
+    <div class="manager-drawer">
+      <div class="manager-header">
+        <div>
+          <h3 id="manager-title">⚙️ Espace Gérant • <span class="arabic">لوحة المدير</span></h3>
+          <p>Gérez les réservations clients, les horaires, les prix en MAD et les produits.</p>
+        </div>
+        <div class="manager-header-actions">
+          <button type="button" class="btn-lock-session" id="lock-manager-btn" title="Verrouiller la session">🔒 Verrouiller</button>
+          <button type="button" class="btn-close-drawer" id="close-manager-btn" title="Fermer">✕</button>
+        </div>
+      </div>
+
+      <div class="manager-tabs">
+        <button type="button" class="manager-tab active" data-tab="reservations">
+          📋 Réservations <span class="tab-counter" id="tab-res-count">0</span>
+        </button>
+        <button type="button" class="manager-tab" data-tab="products">🥛 Produits & Prix</button>
+        <button type="button" class="manager-tab" data-tab="schedule">🕒 Horaires & Ouverture</button>
+      </div>
+
+      <div class="manager-body">
+        <!-- Tab 1: Customer Reservations -->
+        <div id="tab-reservations">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <span style="font-size:0.86rem;font-weight:700;color:var(--text-muted);">Commandes et tables réservées par les clients :</span>
+            <button type="button" id="btn-clear-done-res" class="btn-mini danger">Supprimer les prêtes</button>
+          </div>
+          <div id="manager-reservations-list"></div>
+        </div>
+
+        <!-- Tab 2: Products & Prices -->
+        <div id="tab-products" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <span style="font-size:0.86rem;font-weight:700;color:var(--text-muted);">Modifiez vos produits ou ajoutez-en de nouveaux :</span>
+            <button type="button" id="btn-add-product" class="btn-primary" style="padding:8px 16px;font-size:0.83rem;border:none;cursor:pointer;">+ Nouveau produit</button>
+          </div>
+          <div id="manager-products-list"></div>
+        </div>
+
+        <!-- Tab 3: Schedule & Status -->
+        <div id="tab-schedule" class="hidden">
+          <div class="mgr-card">
+            <div class="mgr-card-header">
+              <span class="mgr-card-title">État actuel de la boutique</span>
+            </div>
+            <label>Statut affiché aux clients :</label>
+            <div class="status-switch-group">
+              <button type="button" id="btn-set-open" class="status-opt-btn">🟢 Ouvert (مفتوح)</button>
+              <button type="button" id="btn-set-closed" class="status-opt-btn">🔴 Fermé (مغلق)</button>
+            </div>
+          </div>
+
+          <div class="mgr-card">
+            <div class="mgr-card-header">
+              <span class="mgr-card-title">Horaires d'ouverture</span>
+            </div>
+            <div class="mgr-grid-2">
+              <div class="form-group">
+                <label for="mgr-open-time">Heure d'ouverture</label>
+                <input type="time" id="mgr-open-time" value="07:30" />
+              </div>
+              <div class="form-group">
+                <label for="mgr-close-time">Heure de fermeture</label>
+                <input type="time" id="mgr-close-time" value="23:30" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="mgr-days-note">Jours d'ouverture (Pied de page)</label>
+              <input type="text" id="mgr-days-note" value="Ouvert tous les jours" placeholder="Ex. Ouvert tous les jours" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="manager-footer">
+        <button type="button" id="btn-reset-defaults" class="btn-mini danger">↺ Réinitialiser par défaut</button>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button type="button" id="btn-save-manager" class="btn-primary" style="border:none;cursor:pointer;padding:10px 22px;font-size:0.88rem;">✓ Enregistrer & Appliquer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="toast-msg hidden">Modifications enregistrées !</div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    // =========================================================
+    // PEGA AQUÍ TUS CLAVES DE SUPABASE (Project Settings -> API)
+    // =========================================================
+    const SUPABASE_URL ='https://pairtqvwdikwbaahjkii.supabase.co';
+    const SUPABASE_ANON_KEY ='sb_publishable_IwSUCk6ToFG6VyXyc1EJbw_p24fxW02';
+
+    const isSupabaseConfigured =
+      SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('TU-PROYECTO') &&
+      SUPABASE_ANON_KEY !== 'TU-ANON-PUBLIC-KEY';
+
+    const supabase = isSupabaseConfigured
+      ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    // =========================================================
+    // CONFIGURACIÓN DE ACCESO GERENTE (HICHAM)
+    // =========================================================
+    const AUTHORIZED_MANAGERS = [
+      { name: 'Hicham', phone: '223344' }
+    ];
+    const BOSS_CODE = '2244';
+
+    const LOCAL_STORAGE_KEY = 'mahlaba_benkhiran_state_v6';
+    const ACTIVE_CLIENT_KEY = 'mahlaba_benkhiran_client_v6';
+
+    const DEFAULT_STATE = {
+      shop: {
+        isOpen: true,
+        openTime: '07:30',
+        closeTime: '23:30',
+        daysNote: 'Ouvert tous les jours'
+      },
+      products: [
+        {
+          id: 'jben',
+          name: 'Jben Beldi',
+          arabic: 'جبن بلدي',
+          description: 'Fromage frais traditionnel fermier égoutté du matin.',
+          statusType: 'available',
+          statusText: 'Disponible (4,5 kg restants)',
+          sizeLabel: 'Quantité (Poids) :',
+          visible: true,
+          sizes: [
+            { size: '250 g', price: 18 },
+            { size: '500 g', price: 35 },
+            { size: '1 kg', price: 68 }
+          ]
+        },
+        {
+          id: 'zbda',
+          name: 'Zbda Beldia',
+          arabic: 'زبدة بلدية',
+          description: "Beurre fermier baratté à l'ancienne, pur et naturel.",
+          statusType: 'low',
+          statusText: 'Stock limité (1,5 kg restants)',
+          sizeLabel: 'Quantité (Poids) :',
+          visible: true,
+          sizes: [
+            { size: '250 g', price: 24 },
+            { size: '500 g', price: 46 },
+            { size: '1 kg', price: 90 }
+          ]
+        },
+        {
+          id: 'lban',
+          name: 'Lban Frais',
+          arabic: 'لبن بلدي',
+          description: 'Lait rib traditionnel onctueux et rafraîchissant.',
+          statusType: 'available',
+          statusText: 'Disponible (18 Litres restants)',
+          sizeLabel: 'Volume (Litres) :',
+          visible: true,
+          sizes: [
+            { size: '500 ml', price: 6 },
+            { size: '1 Litre', price: 10 },
+            { size: '2 Litres', price: 19 }
+          ]
+        },
+        {
+          id: 'yogourt',
+          name: 'Yogourt Maison',
+          arabic: 'ياغورت منزلي',
+          description: 'Yaourt brassé crémeux préparé chaque matin au lait entier.',
+          statusType: 'available',
+          statusText: 'Disponible (9 Litres restants)',
+          sizeLabel: 'Volume (ml / Litre) :',
+          visible: true,
+          sizes: [
+            { size: '250 ml', price: 7 },
+            { size: '500 ml', price: 13 },
+            { size: '1 Litre', price: 24 }
+          ]
+        },
+        {
+          id: 'raib',
+          name: 'Raib Beldi',
+          arabic: 'رايب بلدي',
+          description: 'Lait caillé ferme et doux, servi bien frais.',
+          statusType: 'low',
+          statusText: 'Derniers 4 Litres',
+          sizeLabel: 'Volume (ml / Litre) :',
+          visible: true,
+          sizes: [
+            { size: '250 ml', price: 8 },
+            { size: '500 ml', price: 15 },
+            { size: '1 Litre', price: 28 }
+          ]
+        }
+      ],
+      clients: [
+        { id: 'cli_hicham', name: 'Hicham', phone: '223344', password: '2244' }
+      ],
+      reservations: []
+    };
+
+    function normalizePhone(phone) {
+      return String(phone || '').replace(/\s+/g, '').trim();
+    }
+
+    function isAuthorizedManager(client) {
+      if (!client || !client.phone || !client.name) return false;
+      const clientPhone = normalizePhone(client.phone);
+      const clientName = client.name.trim().toLowerCase();
+
+      return AUTHORIZED_MANAGERS.some(
+        (mgr) =>
+          normalizePhone(mgr.phone) === clientPhone &&
+          mgr.name.toLowerCase() === clientName
+      );
+    }
+
+    function readLocalBackup() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const clients = Array.isArray(parsed.clients) ? parsed.clients : [];
+          // Asegurar que Hicham siempre esté registrado en modo local
+          if (!clients.some((c) => normalizePhone(c.phone) === '1010')) {
+            clients.push({ id: 'cli_hicham', name: 'Hicham', phone: '1010', password: '2244' });
+          }
+          return {
+            shop: { ...DEFAULT_STATE.shop, ...(parsed.shop || {}) },
+            products: Array.isArray(parsed.products) ? parsed.products : JSON.parse(JSON.stringify(DEFAULT_STATE.products)),
+            clients,
+            reservations: Array.isArray(parsed.reservations) ? parsed.reservations : []
+          };
+        }
+      } catch (e) {
+        console.warn('Lecture locale:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function writeLocalBackup(state) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Sauvegarde locale:', e);
+      }
+    }
+
+    // =========================================================
+    // CAPA DE BASE DE DATOS (SUPABASE + RESPALDO LOCAL)
+    // =========================================================
+    const Database = {
+      async fetchAll() {
+        const localData = readLocalBackup();
+        if (!supabase) return localData;
+
+        try {
+          const [cfgRes, resRes] = await Promise.all([
+            supabase.from('store_config').select('*').eq('id', 1).maybeSingle(),
+            supabase.from('reservations').select('*').order('created_at', { ascending: false })
+          ]);
+
+          let shop = localData.shop;
+          let products = localData.products;
+
+          if (cfgRes.data) {
+            shop = cfgRes.data.shop || shop;
+            products = cfgRes.data.products || products;
+          } else {
+            await supabase.from('store_config').upsert({ id: 1, shop, products });
+          }
+
+          const reservations = Array.isArray(resRes.data)
+            ? resRes.data.map((r) => ({
+                id: r.id,
+                clientName: r.client_name,
+                clientPhone: r.client_phone,
+                type: r.type,
+                time: r.booking_time,
+                guests: r.guests,
+                items: r.items || [],
+                total: Number(r.total) || 0,
+                status: r.status || 'pending',
+                createdAt: r.created_label || ''
+              }))
+            : localData.reservations;
+
+          const merged = { shop, products, clients: localData.clients, reservations };
+          writeLocalBackup(merged);
+          return merged;
+        } catch (err) {
+          console.error('Erreur Supabase fetchAll:', err);
+          return localData;
+        }
+      },
+
+      async saveStoreConfig(shop, products) {
+        const backup = readLocalBackup();
+        backup.shop = shop;
+        backup.products = products;
+        writeLocalBackup(backup);
+
+        if (!supabase) return;
+        const { error } = await supabase
+          .from('store_config')
+          .upsert({ id: 1, shop, products, updated_at: new Date().toISOString() });
+        if (error) console.error('Erreur saveStoreConfig:', error);
+      },
+
+      async registerClient({ name, phone, password }) {
+        const norm = normalizePhone(phone);
+        if (!supabase) {
+          const backup = readLocalBackup();
+          if (backup.clients.some((c) => normalizePhone(c.phone) === norm)) {
+            return { error: 'Ce numéro est déjà enregistré. Passez sur "Connexion".' };
+          }
+          const client = { id: 'cli_' + Date.now(), name, phone: norm, password };
+          backup.clients.push(client);
+          writeLocalBackup(backup);
+          return { client };
+        }
+
+        const { data: existing } = await supabase
+          .from('clients')
+          .select('id')
+          .eq('phone', norm)
+          .maybeSingle();
+
+        if (existing) {
+          return { error: 'Ce numéro est déjà enregistré. Passez sur "Connexion".' };
+        }
+
+        const { data, error } = await supabase
+          .from('clients')
+          .insert({ name, phone: norm, password })
+          .select()
+          .single();
+
+        if (error) return { error: error.message };
+        return { client: data };
+      },
+
+      async loginClient({ phone, password }) {
+        const norm = normalizePhone(phone);
+        if (!supabase) {
+          const backup = readLocalBackup();
+          const found = backup.clients.find(
+            (c) => normalizePhone(c.phone) === norm && c.password === password
+          );
+          if (!found) return { error: 'Téléphone ou mot de passe incorrect.' };
+          return { client: found };
+        }
+
+        const { data, error } = await supabase
+          .from('clients')
+          .select('*')
+          .eq('phone', norm)
+          .eq('password', password)
+          .maybeSingle();
+
+        if (error || !data) {
+          return { error: 'Téléphone ou mot de passe incorrect.' };
+        }
+        return { client: data };
+      },
+
+      async createReservation(resObj) {
+        if (!supabase) {
+          const localRes = { ...resObj, id: 'res_' + Date.now() };
+          const backup = readLocalBackup();
+          backup.reservations.unshift(localRes);
+          writeLocalBackup(backup);
+          return localRes;
+        }
+
+        const { data, error } = await supabase
+          .from('reservations')
+          .insert({
+            client_name: resObj.clientName,
+            client_phone: resObj.clientPhone,
+            type: resObj.type,
+            booking_time: resObj.time,
+            guests: resObj.guests,
+            items: resObj.items,
+            total: resObj.total,
+            status: 'pending',
+            created_label: resObj.createdAt
+          })
+          .select()
+          .single();
+
+        if (error) {
+          console.error('Erreur createReservation:', error);
+          return { ...resObj, id: 'res_' + Date.now() };
+        }
+
+        return {
+          id: data.id,
+          clientName: data.client_name,
+          clientPhone: data.client_phone,
+          type: data.type,
+          time: data.booking_time,
+          guests: data.guests,
+          items: data.items || [],
+          total: Number(data.total) || 0,
+          status: data.status || 'pending',
+          createdAt: data.created_label || ''
+        };
+      },
+
+      async updateReservationStatus(id, newStatus) {
+        const backup = readLocalBackup();
+        const found = backup.reservations.find((r) => r.id === id);
+        if (found) found.status = newStatus;
+        writeLocalBackup(backup);
+
+        if (!supabase) return;
+        const { error } = await supabase
+          .from('reservations')
+          .update({ status: newStatus })
+          .eq('id', id);
+        if (error) console.error('Erreur updateReservationStatus:', error);
+      },
+
+      async deleteReservation(id) {
+        const backup = readLocalBackup();
+        backup.reservations = backup.reservations.filter((r) => r.id !== id);
+        writeLocalBackup(backup);
+
+        if (!supabase) return;
+        const { error } = await supabase.from('reservations').delete().eq('id', id);
+        if (error) console.error('Erreur deleteReservation:', error);
+      },
+
+      async deleteDoneReservations() {
+        const backup = readLocalBackup();
+        backup.reservations = backup.reservations.filter((r) => r.status !== 'done');
+        writeLocalBackup(backup);
+
+        if (!supabase) return;
+        const { error } = await supabase.from('reservations').delete().eq('status', 'done');
+        if (error) console.error('Erreur deleteDoneReservations:', error);
+      }
+    };
+
+    // =========================================================
+    // INICIALIZACIÓN DE LA APLICACIÓN
+    // =========================================================
+    let appState = await Database.fetchAll();
+    let activeClient = null;
+    try {
+      const savedClient = localStorage.getItem(ACTIVE_CLIENT_KEY);
+      if (savedClient) activeClient = JSON.parse(savedClient);
+    } catch (_) {}
+
+    let isBossUnlocked = false;
+    const activeSizeIndexMap = new Map();
+    const selectedProducts = new Map();
+
+    const productsGridEl = document.getElementById('products-grid');
+    const productsHeadingEl = document.getElementById('products-heading');
+    const dbSyncLabel = document.getElementById('db-sync-label');
+    const selectedListEl = document.getElementById('selected-list');
+    const totalPriceEl = document.getElementById('total-price');
+    const navStatusDot = document.getElementById('nav-status-dot');
+    const navStatusText = document.getElementById('nav-status-text');
+    const footerScheduleText = document.getElementById('footer-schedule-text');
+    const closedShopBanner = document.getElementById('closed-shop-banner');
+    const closedBannerHours = document.getElementById('closed-banner-hours');
+    const navResBadge = document.getElementById('nav-res-badge');
+    const tabResCount = document.getElementById('tab-res-count');
+    const submitBookingBtn = document.getElementById('btn-submit-booking');
+    const openManagerBtn = document.getElementById('open-manager-btn');
+
+    const openClientAuthBtn = document.getElementById('open-client-auth-btn');
+    const clientSessionBanner = document.getElementById('client-session-banner');
+    const clientSessionLabel = document.getElementById('client-session-label');
+    const clientRegisterPrompt = document.getElementById('client-register-prompt');
+
+    const clientTrackerCard = document.getElementById('client-tracker-card');
+    const clientResCount = document.getElementById('client-res-count');
+    const clientResList = document.getElementById('client-res-list');
+
+    dbSyncLabel.textContent = supabase
+      ? '🟢 Base de données cloud synchronisée'
+      : 'Stock frais mis à jour ce matin (Mode local)';
+
+    const formattedToday = new Date().toLocaleDateString('fr-FR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatTimeFr(timeStr) {
+      if (!timeStr) return '';
+      return timeStr.replace(':', 'h');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function updateBookingButtonState() {
+      const hasAccount = Boolean(activeClient);
+      const hasProducts = selectedProducts.size > 0;
+
+      if (!hasAccount && !hasProducts) {
+        submitBookingBtn.disabled = true;
+        submitBookingBtn.textContent = 'Connectez-vous & choisissez un produit';
+      } else if (!hasAccount) {
+        submitBookingBtn.disabled = true;
+        submitBookingBtn.textContent = '🔒 Connectez-vous pour réserver';
+      } else if (!hasProducts) {
+        submitBookingBtn.disabled = true;
+        submitBookingBtn.textContent = '🛒 Choisissez au moins 1 produit';
+      } else {
+        submitBookingBtn.disabled = false;
+        submitBookingBtn.textContent = 'Confirmer la réservation';
+      }
+    }
+
+    function setActiveClient(client) {
+      activeClient = client;
+      try {
+        if (client) {
+          localStorage.setItem(ACTIVE_CLIENT_KEY, JSON.stringify(client));
+        } else {
+          localStorage.removeItem(ACTIVE_CLIENT_KEY);
+          isBossUnlocked = false;
+        }
+      } catch (_) {}
+      syncClientSessionUI();
+      renderClientReservationsTracker();
+      updateBookingButtonState();
+    }
+
+    function syncClientSessionUI() {
+      const nameInput = document.getElementById('client-name');
+      const phoneInput = document.getElementById('client-phone');
+
+      if (activeClient) {
+        openClientAuthBtn.textContent = `👤 ${activeClient.name}`;
+        openClientAuthBtn.classList.add('logged-in');
+        clientSessionLabel.textContent = `✓ Connecté : ${activeClient.name} (${activeClient.phone})`;
+        clientSessionBanner.classList.remove('hidden');
+        clientRegisterPrompt.classList.add('hidden');
+        if (!nameInput.value.trim()) nameInput.value = activeClient.name;
+        if (!phoneInput.value.trim()) phoneInput.value = activeClient.phone;
+      } else {
+        openClientAuthBtn.textContent = `👤 S'inscrire / Connexion`;
+        openClientAuthBtn.classList.remove('logged-in');
+        clientSessionBanner.classList.add('hidden');
+        clientRegisterPrompt.classList.remove('hidden');
+      }
+
+      // El panel del jefe SOLO aparece a Hicham con número 223344
+      if (isAuthorizedManager(activeClient)) {
+        openManagerBtn.classList.remove('hidden');
+      } else {
+        openManagerBtn.classList.add('hidden');
+        document.getElementById('manager-overlay').classList.add('hidden');
+      }
+
+      updateBookingButtonState();
+    }
+
+    function updateReservationCounters() {
+      const pendingCount = appState.reservations.filter((r) => r.status !== 'done').length;
+      tabResCount.textContent = pendingCount;
+      if (pendingCount > 0) {
+        navResBadge.textContent = pendingCount;
+        navResBadge.classList.remove('hidden');
+      } else {
+        navResBadge.classList.add('hidden');
+      }
+    }
+
+    function renderClientReservationsTracker() {
+      if (!activeClient) {
+        clientTrackerCard.classList.add('hidden');
+        return;
+      }
+
+      const visibleReservations = appState.reservations.filter(
+        (r) => normalizePhone(r.clientPhone) === normalizePhone(activeClient.phone)
+      );
+
+      if (!visibleReservations || visibleReservations.length === 0) {
+        clientTrackerCard.classList.add('hidden');
+        return;
+      }
+
+      clientTrackerCard.classList.remove('hidden');
+      clientResCount.textContent = visibleReservations.length;
+      clientResList.innerHTML = '';
+
+      visibleReservations.forEach((res) => {
+        const isReady = res.status === 'done';
+        const itemDiv = document.createElement('div');
+        itemDiv.className = `client-res-item ${isReady ? 'is-ready' : ''}`;
+
+        const itemsSummary = res.items && res.items.length > 0
+          ? res.items.map((it) => `${it.qty > 1 ? it.qty + '× ' : ''}${it.name} (${it.size})`).join(', ')
+          : 'Produit réservé';
+
+        itemDiv.innerHTML = `
+          <div class="client-res-top">
+            <strong style="font-size:0.86rem;">👤 ${escapeHtml(res.clientName)} • 🕒 ${escapeHtml(res.time)}</strong>
+            <span class="client-status-pill ${isReady ? 'ready' : 'pending'}">
+              ${isReady ? '🟢 Prête ! (جاهزة)' : '⏳ En préparation'}
+            </span>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin:0;">
+            ${escapeHtml(itemsSummary)} — <strong>${Number(res.total || 0)} MAD</strong>
+          </p>
+          ${isReady ? '<div class="client-ready-alert">✓ Votre réservation est prête ! Vous pouvez venir la récupérer.</div>' : ''}
+        `;
+
+        clientResList.appendChild(itemDiv);
+      });
+    }
+
+    function renderShopSchedule() {
+      const { isOpen, openTime, closeTime, daysNote } = appState.shop;
+      const openFr = formatTimeFr(openTime);
+      const closeFr = formatTimeFr(closeTime);
+
+      if (isOpen) {
+        navStatusDot.classList.remove('closed');
+        navStatusText.innerHTML = `Ouvert (${openFr}–${closeFr}) • <strong>${formattedToday}</strong>`;
+        closedShopBanner.classList.add('hidden');
+      } else {
+        navStatusDot.classList.add('closed');
+        navStatusText.innerHTML = `Fermé • <strong>${formattedToday}</strong>`;
+        closedBannerHours.textContent = `Horaires : ${openFr} – ${closeFr}`;
+        closedShopBanner.classList.remove('hidden');
+      }
+
+      footerScheduleText.innerHTML = `<strong>Mahlaba Benkhiran • محلبة بن خيران</strong> — ${escapeHtml(daysNote)} de ${openFr} à ${closeFr}`;
+    }
+
+    function renderSelectedProducts() {
+      selectedListEl.innerHTML = '';
+      let total = 0;
+
+      if (selectedProducts.size === 0) {
+        selectedListEl.innerHTML = '<span class="empty-msg">Aucun produit sélectionné</span>';
+        totalPriceEl.textContent = '0 MAD';
+        updateBookingButtonState();
+        return;
+      }
+
+      selectedProducts.forEach((item, key) => {
+        const lineTotal = (Number(item.price) || 0) * (Number(item.qty) || 1);
+        total += lineTotal;
+
+        const row = document.createElement('div');
+        row.className = 'cart-item-row';
+        row.innerHTML = `
+          <div class="cart-item-info">
+            <strong>${escapeHtml(item.name)} (${escapeHtml(item.size)})</strong>
+            <span>${Number(item.price)} MAD × ${item.qty} = ${lineTotal} MAD</span>
+          </div>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn btn-minus" data-key="${escapeHtml(key)}" title="Retirer 1">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button type="button" class="qty-btn btn-plus" data-key="${escapeHtml(key)}" title="Ajouter 1">+</button>
+            <button type="button" class="qty-btn del btn-remove-line" data-key="${escapeHtml(key)}" title="Supprimer">✕</button>
+          </div>
+        `;
+        selectedListEl.appendChild(row);
+      });
+
+      selectedListEl.querySelectorAll('.btn-plus').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.key;
+          const item = selectedProducts.get(key);
+          if (item) {
+            item.qty += 1;
+            renderStorefrontProducts();
+            renderSelectedProducts();
+          }
+        });
+      });
+
+      selectedListEl.querySelectorAll('.btn-minus').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.key;
+          const item = selectedProducts.get(key);
+          if (item) {
+            if (item.qty > 1) {
+              item.qty -= 1;
+            } else {
+              selectedProducts.delete(key);
+            }
+            renderStorefrontProducts();
+            renderSelectedProducts();
+          }
+        });
+      });
+
+      selectedListEl.querySelectorAll('.btn-remove-line').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedProducts.delete(btn.dataset.key);
+          renderStorefrontProducts();
+          renderSelectedProducts();
+        });
+      });
+
+      totalPriceEl.textContent = `${total} MAD`;
+      updateBookingButtonState();
+    }
+
+    function renderStorefrontProducts() {
+      const visibleProducts = appState.products.filter((p) => p.visible !== false && p.sizes && p.sizes.length > 0);
+      productsHeadingEl.textContent = `Nos ${visibleProducts.length} produit${visibleProducts.length > 1 ? 's' : ''} du jour`;
+
+      selectedProducts.forEach((cartItem, key) => {
+        const prod = visibleProducts.find((p) => p.id === cartItem.productId);
+        if (!prod || prod.statusType === 'out' || !prod.sizes[cartItem.sizeIdx]) {
+          selectedProducts.delete(key);
+        } else {
+          const chosenSize = prod.sizes[cartItem.sizeIdx];
+          cartItem.name = prod.name;
+          cartItem.size = chosenSize.size;
+          cartItem.price = Number(chosenSize.price);
+        }
+      });
+
+      productsGridEl.innerHTML = '';
+
+      visibleProducts.forEach((product) => {
+        const isOut = product.statusType === 'out';
+        let activeIdx = activeSizeIndexMap.get(product.id);
+        if (activeIdx === undefined || activeIdx >= product.sizes.length) {
+          activeIdx = 0;
+          activeSizeIndexMap.set(product.id, 0);
+        }
+
+        const currentOption = product.sizes[activeIdx];
+
+        let totalQtyForProduct = 0;
+        selectedProducts.forEach((item) => {
+          if (item.productId === product.id) {
+            totalQtyForProduct += item.qty;
+          }
+        });
+
+        const card = document.createElement('article');
+        card.className = `product-card ${isOut ? 'is-out' : ''}`;
+
+        const statusClass = product.statusType === 'low' ? 'low' : (isOut ? 'out' : 'available');
+
+        const pillsHtml = product.sizes.map((opt, idx) => `
+          <button type="button" class="size-pill ${idx === activeIdx ? 'active' : ''}" data-idx="${idx}">
+            ${escapeHtml(opt.size)}
+          </button>
+        `).join('');
+
+        const btnText = isOut
+          ? 'Rupture de stock'
+          : (totalQtyForProduct > 0
+              ? `✓ ${totalQtyForProduct} ajouté${totalQtyForProduct > 1 ? 's' : ''} • + Ajouter encore`
+              : '+ Ajouter à ma réservation');
+
+        card.innerHTML = `
+          <div>
+            <div class="card-head">
+              <span class="status ${statusClass}">● ${escapeHtml(product.statusText)}</span>
+              <span class="price"><span class="unit-price">${Number(currentOption.price)}</span> MAD</span>
+            </div>
+            <h4>${escapeHtml(product.name)} <span class="arabic">${escapeHtml(product.arabic || '')}</span></h4>
+            <p>${escapeHtml(product.description || '')}</p>
+            <div class="size-selector">
+              <span class="size-label">${escapeHtml(product.sizeLabel || 'Quantité :')}</span>
+              <div class="size-pills">${pillsHtml}</div>
+            </div>
+          </div>
+          <button class="btn-select ${totalQtyForProduct > 0 ? 'added' : ''}" type="button" ${isOut ? 'disabled' : ''}>
+            ${btnText}
+          </button>
+        `;
+
+        card.querySelectorAll('.size-pill').forEach((pillBtn) => {
+          pillBtn.addEventListener('click', () => {
+            const newIdx = Number(pillBtn.dataset.idx);
+            activeSizeIndexMap.set(product.id, newIdx);
+            renderStorefrontProducts();
+            renderSelectedProducts();
+          });
+        });
+
+        const selectBtn = card.querySelector('.btn-select');
+        if (!isOut) {
+          selectBtn.addEventListener('click', () => {
+            const idx = activeSizeIndexMap.get(product.id) ?? 0;
+            const chosen = product.sizes[idx];
+            const cartKey = `${product.id}::${idx}`;
+
+            if (selectedProducts.has(cartKey)) {
+              selectedProducts.get(cartKey).qty += 1;
+            } else {
+              selectedProducts.set(cartKey, {
+                productId: product.id,
+                sizeIdx: idx,
+                name: product.name,
+                size: chosen.size,
+                price: Number(chosen.price),
+                qty: 1
+              });
+            }
+
+            renderStorefrontProducts();
+            renderSelectedProducts();
+            showToast(`+1 ${product.name} (${chosen.size}) ajouté`);
+          });
+        }
+
+        productsGridEl.appendChild(card);
+      });
+
+      renderSelectedProducts();
+    }
+
+    // =========================================================
+    // CLIENT REGISTER / LOGIN MODAL LOGIC (SUPABASE)
+    // =========================================================
+    const clientAuthModal = document.getElementById('client-auth-modal');
+    const clientAuthForm = document.getElementById('client-auth-form');
+    const clientAuthTitle = document.getElementById('client-auth-title');
+    const clientAuthDesc = document.getElementById('client-auth-desc');
+    const authNameGroup = document.getElementById('auth-name-group');
+    const authNameInput = document.getElementById('auth-client-name');
+    const authPhoneInput = document.getElementById('auth-client-phone');
+    const authPasswordInput = document.getElementById('auth-client-password');
+    const authErrorEl = document.getElementById('client-auth-error');
+    const submitAuthBtn = document.getElementById('submit-client-auth-btn');
+    const cancelAuthBtn = document.getElementById('cancel-client-auth-btn');
+
+    let authMode = 'register';
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.querySelectorAll('.auth-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.authMode === mode);
+      });
+      authErrorEl.classList.add('hidden');
+      if (mode === 'register') {
+        clientAuthTitle.textContent = 'Créer un compte client';
+        clientAuthDesc.textContent = 'Inscrivez-vous pour enregistrer vos coordonnées et suivre vos réservations.';
+        authNameGroup.classList.remove('hidden');
+        submitAuthBtn.textContent = "S'inscrire";
+      } else {
+        clientAuthTitle.textContent = 'Connexion client';
+        clientAuthDesc.textContent = 'Connectez-vous avec votre téléphone et votre mot de passe.';
+        authNameGroup.classList.add('hidden');
+        submitAuthBtn.textContent = 'Se connecter';
+      }
+    }
+
+    function openClientAuthModal(mode = 'register') {
+      setAuthMode(mode);
+      authNameInput.value = '';
+      authPhoneInput.value = '';
+      authPasswordInput.value = '';
+      clientAuthModal.classList.remove('hidden');
+      (mode === 'register' ? authNameInput : authPhoneInput).focus();
+    }
+
+    function closeClientAuthModal() {
+      clientAuthModal.classList.add('hidden');
+    }
+
+    openClientAuthBtn.addEventListener('click', () => openClientAuthModal('register'));
+    document.getElementById('btn-open-register-inline').addEventListener('click', () => openClientAuthModal('register'));
+    cancelAuthBtn.addEventListener('click', closeClientAuthModal);
+    clientAuthModal.addEventListener('click', (e) => {
+      if (e.target === clientAuthModal) closeClientAuthModal();
+    });
+
+    document.querySelectorAll('.auth-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setAuthMode(btn.dataset.authMode));
+    });
+
+    clientAuthForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const phone = authPhoneInput.value.trim();
+      const password = authPasswordInput.value.trim();
+      const name = authNameInput.value.trim();
+
+      if (!normalizePhone(phone) || !password) return;
+
+      submitAuthBtn.disabled = true;
+      authErrorEl.classList.add('hidden');
+
+      if (authMode === 'register') {
+        if (!name) {
+          authErrorEl.textContent = 'Veuillez entrer votre nom complet.';
+          authErrorEl.classList.remove('hidden');
+          submitAuthBtn.disabled = false;
+          return;
+        }
+
+        const { client, error } = await Database.registerClient({ name, phone, password });
+        submitAuthBtn.disabled = false;
+
+        if (error) {
+          authErrorEl.textContent = error;
+          authErrorEl.classList.remove('hidden');
+          return;
+        }
+
+        document.getElementById('client-name').value = client.name;
+        document.getElementById('client-phone').value = client.phone;
+        setActiveClient(client);
+        closeClientAuthModal();
+        showToast(`✓ Bienvenue ${client.name} ! Compte enregistré.`);
+      } else {
+        const { client, error } = await Database.loginClient({ phone, password });
+        submitAuthBtn.disabled = false;
+
+        if (error) {
+          authErrorEl.textContent = error;
+          authErrorEl.classList.remove('hidden');
+          return;
+        }
+
+        document.getElementById('client-name').value = client.name;
+        document.getElementById('client-phone').value = client.phone;
+        setActiveClient(client);
+        closeClientAuthModal();
+        showToast(`✓ Connecté en tant que ${client.name}.`);
+      }
+    });
+
+    document.getElementById('btn-logout-client').addEventListener('click', () => {
+      setActiveClient(null);
+      showToast('Déconnecté du compte client.');
+    });
+
+    // =========================================================
+    // PIN + MANAGER PANEL LOGIC (EXCLUSIVO HICHAM / 223344 / PIN 2244)
+    // =========================================================
+    const pinModal = document.getElementById('boss-pin-modal');
+    const pinForm = document.getElementById('boss-pin-form');
+    const pinInput = document.getElementById('boss-pin-input');
+    const pinError = document.getElementById('boss-pin-error');
+    const cancelPinBtn = document.getElementById('cancel-pin-btn');
+
+    const managerOverlay = document.getElementById('manager-overlay');
+    const closeManagerBtn = document.getElementById('close-manager-btn');
+    const lockManagerBtn = document.getElementById('lock-manager-btn');
+    const managerReservationsList = document.getElementById('manager-reservations-list');
+    const managerProductsList = document.getElementById('manager-products-list');
+    const btnSetOpen = document.getElementById('btn-set-open');
+    const btnSetClosed = document.getElementById('btn-set-closed');
+    const mgrOpenTime = document.getElementById('mgr-open-time');
+    const mgrCloseTime = document.getElementById('mgr-close-time');
+    const mgrDaysNote = document.getElementById('mgr-days-note');
+
+    let draftState = null;
+
+    function openPinModal() {
+      if (!isAuthorizedManager(activeClient)) {
+        showToast('⛔ Accès réservé uniquement à Hicham.');
+        return;
+      }
+      pinInput.value = '';
+      pinError.classList.add('hidden');
+      pinModal.classList.remove('hidden');
+      pinInput.focus();
+    }
+
+    function closePinModal() {
+      pinModal.classList.add('hidden');
+    }
+
+    function renderManagerReservations() {
+      managerReservationsList.innerHTML = '';
+
+      if (!appState.reservations || appState.reservations.length === 0) {
+        managerReservationsList.innerHTML = `
+          <div class="empty-reservations">
+            <p style="font-weight:700;margin-bottom:4px;">Aucune réservation pour le moment</p>
+            <p style="font-size:0.82rem;">Dès qu'un client réserve (ex. Youssef • 500 g), sa commande apparaîtra ici.</p>
+          </div>
+        `;
+        return;
+      }
+
+      appState.reservations.forEach((res) => {
+        const isDone = res.status === 'done';
+        const card = document.createElement('div');
+        card.className = `mgr-card ${isDone ? 'is-done' : ''}`;
+
+        const itemsHtml = res.items && res.items.length > 0
+          ? res.items.map((item) => {
+              const qty = Number(item.qty) || 1;
+              const lineTotal = (Number(item.price) || 0) * qty;
+              return `
+                <span class="res-item-chip">🥛 ${qty > 1 ? `<strong>${qty}×</strong> ` : ''}${escapeHtml(item.name)} — <strong>${escapeHtml(item.size)}</strong> (${lineTotal} MAD)</span>
+              `;
+            }).join('')
+          : '<span style="font-size:0.8rem;color:var(--text-muted);">Aucun produit</span>';
+
+        card.innerHTML = `
+          <div class="mgr-card-header">
+            <div>
+              <span class="mgr-card-title">👤 ${escapeHtml(res.clientName)}</span>
+              <span style="font-size:0.78rem;color:var(--text-muted);display:block;">📞 ${escapeHtml(res.clientPhone)} • Reçue à ${escapeHtml(res.createdAt || '')}</span>
+            </div>
+            <span class="res-badge ${isDone ? 'done' : 'pending'}">
+              ${isDone ? '🟢 Prête ! (Notifié au client)' : '⏳ En attente'}
+            </span>
+          </div>
+
+          <div class="res-meta-grid">
+            <span><strong>Mode :</strong> ${res.type === 'Sur place' ? '🪑 Sur place' : '🛍️ À emporter'}</span>
+            <span><strong>Heure :</strong> 🕒 ${escapeHtml(res.time)}</span>
+            ${res.type === 'Sur place' && res.guests ? `<span><strong>Personnes :</strong> ${escapeHtml(res.guests)}</span>` : ''}
+          </div>
+
+          <div class="res-items-list">${itemsHtml}</div>
+
+          <div class="res-card-footer">
+            <strong style="color:var(--terracotta);font-size:0.95rem;">Total : ${Number(res.total || 0)} MAD</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-mini ${isDone ? '' : 'success'} btn-toggle-res" data-id="${escapeHtml(res.id)}">
+                ${isDone ? '↺ Remettre en attente' : '✓ Marquer prête'}
+              </button>
+              <button type="button" class="btn-mini danger btn-del-res" data-id="${escapeHtml(res.id)}">Supprimer</button>
+            </div>
+          </div>
+        `;
+
+        managerReservationsList.appendChild(card);
+      });
+
+      managerReservationsList.querySelectorAll('.btn-toggle-res').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          const target = appState.reservations.find((r) => String(r.id) === String(id));
+          if (target) {
+            const nextStatus = target.status === 'done' ? 'pending' : 'done';
+            target.status = nextStatus;
+            updateReservationCounters();
+            renderManagerReservations();
+            renderClientReservationsTracker();
+            await Database.updateReservationStatus(target.id, nextStatus);
+            showToast(nextStatus === 'done'
+              ? `✓ Réservation de ${target.clientName} marquée prête !`
+              : `Réservation de ${target.clientName} remise en attente.`);
+          }
+        });
+      });
+
+      managerReservationsList.querySelectorAll('.btn-del-res').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          appState.reservations = appState.reservations.filter((r) => String(r.id) !== String(id));
+          updateReservationCounters();
+          renderManagerReservations();
+          renderClientReservationsTracker();
+          await Database.deleteReservation(id);
+          showToast('Réservation supprimée.');
+        });
+      });
+    }
+
+    function openManagerDrawer() {
+      if (!isAuthorizedManager(activeClient)) {
+        showToast('⛔ Accès refusé.');
+        return;
+      }
+      draftState = JSON.parse(JSON.stringify(appState));
+      syncScheduleDraftUI();
+      renderManagerReservations();
+      renderManagerProductsEditor();
+      managerOverlay.classList.remove('hidden');
+    }
+
+    function syncScheduleDraftUI() {
+      btnSetOpen.className = `status-opt-btn ${draftState.shop.isOpen ? 'active-open' : ''}`;
+      btnSetClosed.className = `status-opt-btn ${!draftState.shop.isOpen ? 'active-closed' : ''}`;
+      mgrOpenTime.value = draftState.shop.openTime;
+      mgrCloseTime.value = draftState.shop.closeTime;
+      mgrDaysNote.value = draftState.shop.daysNote;
+    }
+
+    function renderManagerProductsEditor() {
+      managerProductsList.innerHTML = '';
+
+      draftState.products.forEach((prod, pIndex) => {
+        const card = document.createElement('div');
+        card.className = 'mgr-card';
+
+        const sizesRowsHtml = prod.sizes.map((sz, sIndex) => `
+          <div class="size-row">
+            <input type="text" class="inp-size-label" data-p="${pIndex}" data-s="${sIndex}" value="${escapeHtml(sz.size)}" placeholder="Ex. 250 g / 1 Litre" />
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" min="0" step="1" class="inp-size-price" data-p="${pIndex}" data-s="${sIndex}" value="${Number(sz.price)}" placeholder="Prix" />
+              <span style="font-size:0.78rem;font-weight:800;color:var(--terracotta);">MAD</span>
+            </div>
+            <button type="button" class="btn-mini danger btn-del-size" data-p="${pIndex}" data-s="${sIndex}" title="Supprimer cette taille">✕</button>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="mgr-card-header">
+            <span class="mgr-card-title">#${pIndex + 1} • ${escapeHtml(prod.name || 'Nouveau produit')}</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label style="display:inline-flex;align-items:center;gap:5px;margin:0;font-size:0.78rem;cursor:pointer;">
+                <input type="checkbox" class="chk-prod-visible" data-p="${pIndex}" ${prod.visible !== false ? 'checked' : ''} style="width:auto;" />
+                Afficher
+              </label>
+              <button type="button" class="btn-mini danger btn-del-prod" data-p="${pIndex}">Supprimer</button>
+            </div>
+          </div>
+
+          <div class="mgr-grid-2">
+            <div class="form-group">
+              <label>Nom du produit (Français)</label>
+              <input type="text" class="inp-prod-name" data-p="${pIndex}" value="${escapeHtml(prod.name)}" placeholder="Ex. Jben Beldi" />
+            </div>
+            <div class="form-group">
+              <label>Nom en Arabe (العربية)</label>
+              <input type="text" class="arabic inp-prod-arabic" data-p="${pIndex}" value="${escapeHtml(prod.arabic || '')}" placeholder="Ex. جبن بلدي" dir="rtl" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description courte</label>
+            <input type="text" class="inp-prod-desc" data-p="${pIndex}" value="${escapeHtml(prod.description || '')}" placeholder="Description du produit..." />
+          </div>
+
+          <div class="mgr-grid-2">
+            <div class="form-group">
+              <label>État du stock</label>
+              <select class="sel-prod-status" data-p="${pIndex}">
+                <option value="available" ${prod.statusType === 'available' ? 'selected' : ''}>🟢 Disponible</option>
+                <option value="low" ${prod.statusType === 'low' ? 'selected' : ''}>🟠 Stock limité</option>
+                <option value="out" ${prod.statusType === 'out' ? 'selected' : ''}>🔴 Rupture de stock</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Badge de quantité restante</label>
+              <input type="text" class="inp-prod-statustext" data-p="${pIndex}" value="${escapeHtml(prod.statusText)}" placeholder="Ex. Disponible (5 kg restants)" />
+            </div>
+          </div>
+
+          <div class="sizes-editor-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:0.78rem;font-weight:800;color:var(--text-dark);">Formats & Tarifs (MAD) :</span>
+              <input type="text" class="inp-prod-sizelabel" data-p="${pIndex}" value="${escapeHtml(prod.sizeLabel || 'Quantité :')}" style="width:160px;padding:4px 8px;font-size:0.75rem;" />
+            </div>
+            ${sizesRowsHtml}
+            <button type="button" class="btn-mini add btn-add-size" data-p="${pIndex}">+ Ajouter un format / poids</button>
+          </div>
+        `;
+
+        managerProductsList.appendChild(card);
+      });
+
+      managerProductsList.querySelectorAll('.inp-prod-name').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          draftState.products[Number(e.target.dataset.p)].name = e.target.value;
+        });
+      });
+
+      managerProductsList.querySelectorAll('.inp-prod-arabic').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          draftState.products[Number(e.target.dataset.p)].arabic = e.target.value;
+        });
+      });
+
+      managerProductsList.querySelectorAll('.inp-prod-desc').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          draftState.products[Number(e.target.dataset.p)].description = e.target.value;
+        });
+      });
+
+      managerProductsList.querySelectorAll('.sel-prod-status').forEach((el) => {
+        el.addEventListener('change', (e) => {
+          draftState.products[Number(e.target.dataset.p)].statusType = e.target.value;
+        });
+      });
+
+      managerProductsList.querySelectorAll('.inp-prod-statustext').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          draftState.products[Number(e.target.dataset.p)].statusText = e.target.value;
+        });
+      });
+
+      managerProductsList.querySelectorAll('.inp-prod-sizelabel').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          draftState.products[Number(e.target.dataset.p)].sizeLabel = e.target.value;
+        });
+      });
+
+      managerProductsList.querySelectorAll('.chk-prod-visible').forEach((el) => {
+        el.addEventListener('change', (e) => {
+          draftState.products[Number(e.target.dataset.p)].visible = e.target.checked;
+        });
+      });
+
+      managerProductsList.querySelectorAll('.inp-size-label').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          const p = Number(e.target.dataset.p);
+          const s = Number(e.target.dataset.s);
+          draftState.products[p].sizes[s].size = e.target.value;
+        });
+      });
+
+      managerProductsList.querySelectorAll('.inp-size-price').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          const p = Number(e.target.dataset.p);
+          const s = Number(e.target.dataset.s);
+          draftState.products[p].sizes[s].price = Number(e.target.value) || 0;
+        });
+      });
+
+      managerProductsList.querySelectorAll('.btn-add-size').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const p = Number(e.target.dataset.p);
+          draftState.products[p].sizes.push({ size: '500 g', price: 20 });
+          renderManagerProductsEditor();
+        });
+      });
+
+      managerProductsList.querySelectorAll('.btn-del-size').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const p = Number(e.target.dataset.p);
+          const s = Number(e.target.dataset.s);
+          if (draftState.products[p].sizes.length <= 1) {
+            showToast('Chaque produit doit avoir au moins 1 format.');
+            return;
+          }
+          draftState.products[p].sizes.splice(s, 1);
+          renderManagerProductsEditor();
+        });
+      });
+
+      managerProductsList.querySelectorAll('.btn-del-prod').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const p = Number(e.target.dataset.p);
+          draftState.products.splice(p, 1);
+          renderManagerProductsEditor();
+        });
+      });
+    }
+
+    openManagerBtn.addEventListener('click', () => {
+      if (!isAuthorizedManager(activeClient)) {
+        showToast('⛔ Accès réservé uniquement à Hicham.');
+        return;
+      }
+      if (isBossUnlocked) {
+        openManagerDrawer();
+      } else {
+        openPinModal();
+      }
+    });
+
+    cancelPinBtn.addEventListener('click', closePinModal);
+    pinModal.addEventListener('click', (e) => {
+      if (e.target === pinModal) closePinModal();
+    });
+
+    pinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!isAuthorizedManager(activeClient)) {
+        closePinModal();
+        showToast('⛔ Utilisateur non autorisé.');
+        return;
+      }
+
+      if (pinInput.value.trim() === BOSS_CODE) {
+        isBossUnlocked = true;
+        closePinModal();
+        openManagerDrawer();
+      } else {
+        pinError.classList.remove('hidden');
+        pinInput.value = '';
+        pinInput.focus();
+      }
+    });
+
+    closeManagerBtn.addEventListener('click', () => {
+      managerOverlay.classList.add('hidden');
+    });
+
+    lockManagerBtn.addEventListener('click', () => {
+      isBossUnlocked = false;
+      managerOverlay.classList.add('hidden');
+      showToast('🔒 Session gérant verrouillée.');
+    });
+
+    managerOverlay.addEventListener('click', (e) => {
+      if (e.target === managerOverlay) {
+        managerOverlay.classList.add('hidden');
+      }
+    });
+
+    document.querySelectorAll('.manager-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        document.querySelectorAll('.manager-tab').forEach((t) => t.classList.remove('active'));
+        tabBtn.classList.add('active');
+        const target = tabBtn.dataset.tab;
+        document.getElementById('tab-reservations').classList.toggle('hidden', target !== 'reservations');
+        document.getElementById('tab-products').classList.toggle('hidden', target !== 'products');
+        document.getElementById('tab-schedule').classList.toggle('hidden', target !== 'schedule');
+      });
+    });
+
+    document.getElementById('btn-clear-done-res').addEventListener('click', async () => {
+      appState.reservations = appState.reservations.filter((r) => r.status !== 'done');
+      updateReservationCounters();
+      renderManagerReservations();
+      renderClientReservationsTracker();
+      await Database.deleteDoneReservations();
+      showToast('Réservations prêtes supprimées.');
+    });
+
+    btnSetOpen.addEventListener('click', () => {
+      draftState.shop.isOpen = true;
+      syncScheduleDraftUI();
+    });
+
+    btnSetClosed.addEventListener('click', () => {
+      draftState.shop.isOpen = false;
+      syncScheduleDraftUI();
+    });
+
+    mgrOpenTime.addEventListener('change', (e) => {
+      draftState.shop.openTime = e.target.value;
+    });
+
+    mgrCloseTime.addEventListener('change', (e) => {
+      draftState.shop.closeTime = e.target.value;
+    });
+
+    mgrDaysNote.addEventListener('input', (e) => {
+      draftState.shop.daysNote = e.target.value;
+    });
+
+    document.getElementById('btn-add-product').addEventListener('click', () => {
+      const newId = 'prod_' + Date.now();
+      draftState.products.unshift({
+        id: newId,
+        name: 'Nouveau Produit Beldi',
+        arabic: 'منتوج بلدي جديد',
+        description: 'Préparation fraîche du jour.',
+        statusType: 'available',
+        statusText: 'Disponible',
+        sizeLabel: 'Quantité :',
+        visible: true,
+        sizes: [
+          { size: '250 g', price: 15 },
+          { size: '500 g', price: 28 }
+        ]
+      });
+      renderManagerProductsEditor();
+    });
+
+    document.getElementById('btn-save-manager').addEventListener('click', async () => {
+      appState.shop = JSON.parse(JSON.stringify(draftState.shop));
+      appState.products = JSON.parse(JSON.stringify(draftState.products));
+      await Database.saveStoreConfig(appState.shop, appState.products);
+      renderShopSchedule();
+      renderStorefrontProducts();
+      managerOverlay.classList.add('hidden');
+      showToast('✓ Horaires, produits et prix enregistrés dans la base !');
+    });
+
+    document.getElementById('btn-reset-defaults').addEventListener('click', async () => {
+      draftState.shop = JSON.parse(JSON.stringify(DEFAULT_STATE.shop));
+      draftState.products = JSON.parse(JSON.stringify(DEFAULT_STATE.products));
+      appState.shop = JSON.parse(JSON.stringify(DEFAULT_STATE.shop));
+      appState.products = JSON.parse(JSON.stringify(DEFAULT_STATE.products));
+      await Database.saveStoreConfig(appState.shop, appState.products);
+      syncScheduleDraftUI();
+      renderManagerProductsEditor();
+      renderShopSchedule();
+      renderStorefrontProducts();
+      showToast('Catalogue et horaires réinitialisés par défaut.');
+    });
+
+    // =========================================================
+    // RESERVATION FORM LOGIC (CLIENT -> SUPABASE -> BOSS PANEL)
+    // =========================================================
+    let bookingType = 'Sur place';
+    const guestsGroup = document.getElementById('guests-group');
+
+    document.querySelectorAll('.type-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.type-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        bookingType = btn.dataset.type;
+        guestsGroup.style.display = bookingType === 'Sur place' ? 'block' : 'none';
+      });
+    });
+
+    const bookingForm = document.getElementById('booking-form');
+    const confirmationBox = document.getElementById('confirmation-box');
+    const confirmationDetails = document.getElementById('confirmation-details');
+    const newBookingBtn = document.getElementById('new-booking-btn');
+
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // REGLA 1: Si no tiene cuenta conectada, no puede reservar
+      if (!activeClient) {
+        showToast('🔒 Vous devez créer un compte ou vous connecter pour réserver.');
+        openClientAuthModal('login');
+        return;
+      }
+
+      // REGLA 2: Si no hay productos seleccionados, no puede reservar
+      if (selectedProducts.size === 0) {
+        showToast('⚠️ Veuillez sélectionner au moins un produit avant de réserver.');
+        return;
+      }
+
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const time = document.getElementById('booking-time').value;
+      const guests = document.getElementById('booking-guests').value;
+
+      let total = 0;
+      const itemsList = [];
+      const structuredItems = [];
+
+      selectedProducts.forEach((item) => {
+        const itemPrice = Number(item.price) || 0;
+        const qty = Number(item.qty) || 1;
+        total += itemPrice * qty;
+        itemsList.push(`${qty > 1 ? qty + '× ' : ''}${item.name} (${item.size})`);
+        structuredItems.push({
+          name: item.name,
+          size: item.size,
+          price: itemPrice,
+          qty: qty
+        });
+      });
+
+      submitBookingBtn.disabled = true;
+      submitBookingBtn.textContent = 'Enregistrement...';
+
+      const created = await Database.createReservation({
+        clientName: name,
+        clientPhone: phone,
+        type: bookingType,
+        time: time,
+        guests: bookingType === 'Sur place' ? guests : null,
+        items: structuredItems,
+        total: total,
+        createdAt: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      submitBookingBtn.disabled = false;
+      submitBookingBtn.textContent = 'Confirmer la réservation';
+
+      if (!appState.reservations.some((r) => String(r.id) === String(created.id))) {
+        appState.reservations.unshift(created);
+      }
+      updateReservationCounters();
+      renderClientReservationsTracker();
+
+      if (!managerOverlay.classList.contains('hidden')) {
+        renderManagerReservations();
+      }
+
+      const itemsSummary = ` Produits réservés : ${itemsList.join(', ')} (Total : ${total} MAD).`;
+
+      confirmationDetails.textContent = bookingType === 'Sur place'
+        ? `Merci ${name}. Votre table pour ${guests} est réservée aujourd'hui à ${time}. Confirmation envoyée au ${phone}.${itemsSummary}`
+        : `Merci ${name}. Votre commande à emporter sera prête aujourd'hui à ${time}. Nous vous préviendrons au ${phone}.${itemsSummary}`;
+
+      bookingForm.classList.add('hidden');
+      confirmationBox.classList.remove('hidden');
+    });
+
+    newBookingBtn.addEventListener('click', () => {
+      selectedProducts.clear();
+      renderStorefrontProducts();
+      confirmationBox.classList.add('hidden');
+      bookingForm.classList.remove('hidden');
+      if (activeClient) {
+        document.getElementById('client-name').value = activeClient.name;
+        document.getElementById('client-phone').value = activeClient.phone;
+      }
+      updateBookingButtonState();
+    });
+
+    // =========================================================
+    // REALTIME SUPABASE (ACTUALIZACIÓN AUTOMÁTICA EN VIVO)
+    // =========================================================
+    if (supabase) {
+      supabase
+        .channel('benkhiran-live-sync')
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'reservations' },
+          async () => {
+            appState = await Database.fetchAll();
+            updateReservationCounters();
+            renderClientReservationsTracker();
+            if (!managerOverlay.classList.contains('hidden')) {
+              renderManagerReservations();
+            }
+          }
+        )
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'store_config' },
+          async () => {
+            appState = await Database.fetchAll();
+            renderShopSchedule();
+            renderStorefrontProducts();
+          }
+        )
+        .subscribe();
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === LOCAL_STORAGE_KEY) {
+        appState = readLocalBackup();
+        renderShopSchedule();
+        renderStorefrontProducts();
+        syncClientSessionUI();
+        updateReservationCounters();
+        renderClientReservationsTracker();
+        if (!managerOverlay.classList.contains('hidden')) {
+          renderManagerReservations();
+        }
+      }
+    });
+
+    renderShopSchedule();
+    renderStorefrontProducts();
+    syncClientSessionUI();
+    updateReservationCounters();
+    renderClientReservationsTracker();
+  </script>
+</body>
+</html>
